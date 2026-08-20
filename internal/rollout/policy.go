@@ -16,11 +16,11 @@ func IdempotencyKey(tenantID, method, path, key string) (string, error) {
 	return strings.Join(values, "\x00"), nil
 }
 
-func CallbackKey(callback Callback) (string, error) {
-	if callback.TenantID == "" || callback.DeviceID == "" || callback.ArtifactID == "" || callback.EventID == "" {
+func CallbackKey(tenantID, deviceID, eventID string) (string, error) {
+	if tenantID == "" || deviceID == "" || eventID == "" {
 		return "", fmt.Errorf("callback identity is incomplete: %w", ErrInvalid)
 	}
-	return strings.Join([]string{callback.TenantID, callback.DeviceID, callback.ArtifactID, callback.EventID}, "\x00"), nil
+	return strings.Join([]string{tenantID, deviceID, eventID}, "\x00"), nil
 }
 
 func ArtifactSupports(artifact Artifact, device Device) error {
