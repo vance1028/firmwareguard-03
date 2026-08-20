@@ -99,7 +99,7 @@ func (s *Store) UpdateCampaign(id string, expected int64, update func(*Campaign)
 }
 
 func (s *Store) RecordCallback(callback Callback) (bool, error) {
-	key, err := CallbackKey(callback.TenantID, callback.DeviceID, callback.EventID)
+	key, err := CallbackKey(callback.TenantID, callback.DeviceID, callback.ArtifactID, callback.EventID)
 	if err != nil {
 		return false, err
 	}
